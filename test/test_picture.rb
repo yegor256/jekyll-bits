@@ -89,6 +89,33 @@ module Jekyll
       )
     end
 
+    def test_escapes_quote_in_og_image_content
+      name = "#{SecureRandom.hex(4)}'s.png"
+      assert_include(
+        box({}).jb_picture_head('jb_picture' => "/#{name}"),
+        "<meta name='og:image' content='http://www.yegor256.com/#{name.sub("'", '&#39;')}'/>",
+        'Quote in og:image content is not escaped'
+      )
+    end
+
+    def test_escapes_quote_in_twitter_image_content
+      name = "#{SecureRandom.hex(4)}'x.jpg"
+      assert_include(
+        box({}).jb_picture_head('jb_picture' => "/#{name}"),
+        "<meta name='twitter:image' content='http://www.yegor256.com/#{name.sub("'", '&#39;')}'/>",
+        'Quote in twitter:image content is not escaped'
+      )
+    end
+
+    def test_escapes_quote_in_image_src
+      name = "/#{SecureRandom.hex(4)}' onerror='alert(1).gif"
+      assert_include(
+        box({}).jb_picture_body('jb_picture' => name),
+        " src='#{name.gsub("'", '&#39;')}'",
+        'Quote in image src is not escaped'
+      )
+    end
+
     def test_generates_html_simple_body
       html = box({}).jb_picture_body('jb_picture' => '/img1.png')
       assert_match(/img/, html)
