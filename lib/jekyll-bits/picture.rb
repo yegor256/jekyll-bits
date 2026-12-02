@@ -16,8 +16,8 @@ module Jekyll
       uri = jb_abs(jb_uri(page))
       return '' if uri.empty?
 
-      html = "<meta name='og:image' content='#{CGI.escapeElement(uri)}'/>"
-      html += "<meta name='twitter:image' content='#{CGI.escapeElement(uri)}'/>"
+      html = "<meta name='og:image' content='#{CGI.escapeHTML(uri)}'/>"
+      html += "<meta name='twitter:image' content='#{CGI.escapeHTML(uri)}'/>"
       path = uri
       path = File.join(Dir.pwd, path) unless
         %w[http https].include?(URI.parse(uri).scheme)
@@ -46,7 +46,7 @@ content='#{CGI.escapeHTML(jb_alt(page))}'/>"
 
       yaml = page['jb_picture']
       html = "<img itemprop='image' alt='#{CGI.escapeHTML(jb_alt(page))}'"
-      html += " src='#{CGI.escapeElement(uri)}'"
+      html += " src='#{CGI.escapeHTML(uri)}'"
       md5 = Digest::MD5.new.hexdigest(uri)[0, 8]
       html += " longdesc='##{md5}'" \
         if yaml.is_a?(Hash) && yaml['caption']
