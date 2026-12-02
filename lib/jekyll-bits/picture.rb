@@ -84,11 +84,9 @@ content='#{CGI.escapeHTML(jb_alt(page))}'/>"
     end
 
     def jb_abs(uri)
-      unless uri.empty?
-        uri = URI.parse(uri)
-        uri = jb_home + uri.to_s unless %w[http https].include?(uri.scheme)
-      end
-      uri.to_s
+      return uri if uri.empty? || jb_home.empty?
+
+      URI.join("#{jb_home}/", uri).to_s
     end
 
     def jb_home
