@@ -1,20 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (c) 2016-2026 Yegor Bugayenko
+# SPDX-License-Identifier: MIT
+---
+# yamllint disable rule:line-length
+docker:
+  image: yegor256/rultor-image:1.24.0
 assets:
   rubygems.yml: yegor256/home#assets/rubygems.yml
+install: |
+  pdd -f /dev/null
+  bundle install --no-color
 release:
+  pre: false
   script: |-
-    bundle install
-    rake
+    bundle exec rake
     rm -rf *.gem
-    sed -i "s/1\.0\.snapshot/${tag}/g" jekyll-bits.gemspec
+    sed -i "s/0\.0\.0/${tag}/g" jekyll-bits.gemspec
     git add jekyll-bits.gemspec
     git commit -m "version set to ${tag}"
     gem build jekyll-bits.gemspec
     chmod 0600 ../rubygems.yml
     gem push *.gem --config-file ../rubygems.yml
-  commanders:
-  - yegor256
-architect:
-- yegor256
 merge:
-  commanders: []
-deploy: {}
+  script: |-
+    bundle exec rake
