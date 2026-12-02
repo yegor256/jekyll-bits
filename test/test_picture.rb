@@ -87,51 +87,55 @@ module Jekyll
 
     def test_renders_figure_with_configured_class
       name = "pic-#{SecureRandom.hex(4)}"
-      assert_contains(
-        "<figure class='#{name}'>",
+      assert_include(
         box('jekyll-bits' => { 'picture-class' => name })
-          .jb_picture_body('jb_picture' => '/a/b.jpg')
+          .jb_picture_body('jb_picture' => '/a/b.jpg'),
+        "<figure class='#{name}'>",
+        'Figure does not carry the configured class'
       )
     end
 
     def test_renders_figure_with_default_class_when_config_is_silent
-      assert_contains(
+      assert_include(
+        box({}).jb_picture_body('jb_picture' => '/c.png'),
         "<figure class='jb_picture'>",
-        box('jekyll-bits' => { 'other' => 'x' })
-          .jb_picture_body('jb_picture' => '/c.png')
+        'Figure does not fall back to the default class'
       )
     end
 
     def test_escapes_configured_class
-      assert_contains(
-        "<figure class='a&#39;b'>",
+      assert_include(
         box('jekyll-bits' => { 'picture-class' => "a'b" })
-          .jb_picture_body('jb_picture' => '/d.gif')
+          .jb_picture_body('jb_picture' => '/d.gif'),
+        "<figure class='a&#39;b'>",
+        'Figure class is not escaped'
       )
     end
 
     def test_renders_configured_class_through_liquid_filter
       name = "f-#{SecureRandom.hex(3)}"
-      assert_contains(
-        "<figure class='#{name}'>",
+      assert_include(
         Liquid::Template.parse('{{ page | jb_picture_body }}').render(
           { 'page' => { 'jb_picture' => '/e.png' } },
           registers: { site: FakeSite.new('jekyll-bits' => { 'picture-class' => name }) }
-        )
+        ),
+        "<figure class='#{name}'>",
+        'Liquid filter does not render the configured class'
       )
     end
 
     def test_renders_configured_class_through_liquid_tag
       name = "t-#{SecureRandom.hex(3)}"
-      assert_contains(
-        "<figure class='#{name}'>",
+      assert_include(
         Liquid::Template.parse('{% jb_picture_body %}').render(
           {},
           registers: {
             site: FakeSite.new('jekyll-bits' => { 'picture-class' => name }),
             page: { 'jb_picture' => '/g.png' }
           }
-        )
+        ),
+        "<figure class='#{name}'>",
+        'Liquid tag does not render the configured class'
       )
     end
 
