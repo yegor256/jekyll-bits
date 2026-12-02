@@ -1,9 +1,10 @@
+# Useful Jekyll Plugins
+
 [![DevOps By Rultor.com](http://www.rultor.com/b/yegor256/jekyll-bits)](http://www.rultor.com/p/yegor256/jekyll-bits)
 [![We recommend RubyMine](https://www.elegantobjects.org/rubymine.svg)](https://www.jetbrains.com/ruby/)
 
-[![CI](https://github.com/yegor256/jekyll-bits/actions/workflows/ci.yml/badge.svg)](https://github.com/yegor256/jekyll-bits/actions/workflows/ci.yml)
+[![rake](https://github.com/yegor256/jekyll-bits/actions/workflows/rake.yml/badge.svg)](https://github.com/yegor256/jekyll-bits/actions/workflows/rake.yml)
 [![Gem Version](https://badge.fury.io/rb/jekyll-bits.svg)](http://badge.fury.io/rb/jekyll-bits)
-[![Dependency Status](https://gemnasium.com/yegor256/jekyll-bits.svg)](https://gemnasium.com/yegor256/jekyll-bits)
 [![Code Climate](http://img.shields.io/codeclimate/github/yegor256/jekyll-bits.svg)](https://codeclimate.com/github/yegor256/jekyll-bits)
 
 It's a collection of very simply and useful [Jekyll](https://jekyllrb.com/) plugins,
@@ -20,7 +21,7 @@ gems:
   - jekyll-bits
 ```
 
-# `jb_picture`
+## `jb_picture`
 
 Add this to the [front matter](https://jekyllrb.com/docs/frontmatter/) of
 your Jekyll page:
@@ -93,11 +94,11 @@ jb_picture:
 ---
 ```
 
-# License
+## License
 
 (The MIT License)
 
-Copyright (c) 2016 Yegor Bugayenko
+Copyright (c) 2016-2026 Yegor Bugayenko
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the 'Software'), to deal
