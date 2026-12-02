@@ -57,7 +57,7 @@ content='#{CGI.escapeHTML(jb_alt(page))}'/>"
       html += '/>'
       html = "<a href='#{CGI.escapeHTML(yaml['href'])}'>#{html}</a>" \
         if yaml.is_a?(Hash) && yaml['href']
-      html = "<figure class='jb_picture'>#{html}"
+      html = "<figure class='#{CGI.escapeHTML(jb_picture_class)}'>#{html}"
       if yaml.is_a?(Hash) && yaml['caption']
         html += "<figcaption id='#{md5}'>" \
                 "#{CGI.escapeHTML(yaml['caption'])}</figcaption>"
@@ -103,6 +103,10 @@ content='#{CGI.escapeHTML(jb_alt(page))}'/>"
       @@home
     end
 
+    def jb_picture_class
+      @context.registers[:site].config.dig('jekyll-bits', 'picture-class') || 'jb_picture'
+    end
+
     def jb_alt(page)
       alt = ''
       yaml = page['jb_picture']
@@ -121,12 +125,16 @@ content='#{CGI.escapeHTML(jb_alt(page))}'/>"
   # Box for testing and calling static methods.
   class JbBox
     include JbFilters
+
+    def initialize(context)
+      @context = context
+    end
   end
 
   # Jekyll block
   class JbPictureBlock < Liquid::Tag
     def render(context)
-      JbBox.new.jb_picture_body(context.registers[:page])
+      JbBox.new(context).jb_picture_body(context.registers[:page])
     end
   end
 end

@@ -81,6 +81,15 @@ Something like that will be rendered:
 </figure>
 ```
 
+The class of `<figure>` is `jb_picture` by default.
+You can change it in `_config.yml`, for example,
+to keep your stylesheet linter happy with kebab-case:
+
+```yaml
+jekyll-bits:
+  picture-class: jb-picture
+```
+
 You can also define your picture URL in `image`, for example:
 
 ```yaml
