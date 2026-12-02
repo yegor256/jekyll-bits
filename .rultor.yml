@@ -13,8 +13,7 @@ release:
     gem push *.gem --config-file ../rubygems.yml
   commanders:
   - yegor256
-architect:
-- yegor256
 merge:
-  commanders: []
-deploy: {}
+  script: |-
+    bundle install
+    rake

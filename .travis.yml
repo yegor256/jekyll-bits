@@ -9,4 +9,3 @@ install:
 script:
   - set -e
   - rake
-
