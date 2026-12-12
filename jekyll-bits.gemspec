@@ -19,6 +19,7 @@ Gem::Specification.new do |s|
   s.files = `git ls-files`.split($INPUT_RECORD_SEPARATOR)
   s.rdoc_options = ['--charset=UTF-8']
   s.extra_rdoc_files = %w[README.md LICENSE.txt]
+  s.add_dependency 'bigdecimal'
   s.add_dependency 'fastimage'
   s.add_dependency 'liquid'
   s.metadata['rubygems_mfa_required'] = 'true'
