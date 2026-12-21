@@ -16,12 +16,12 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-24.04, macos-26, windows-2025]
+        os: [ubuntu-26.04, macos-26, windows-2025]
         ruby: ['3.4']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
-      - uses: ruby/setup-ruby@91db960ceecd2bc56bbc2f5e4ae5f7641ca7474d
+      - uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler: '4.1.1'
